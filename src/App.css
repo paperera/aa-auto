@@ -352,13 +352,19 @@
   letter-spacing: -0.025em;
 }
 
-.caption-dot {
-  width: 7px;
-  height: 7px;
+.caption-icon {
+  width: 26px;
+  height: 26px;
   flex: 0 0 auto;
+  display: grid;
+  place-items: center;
   border-radius: 50%;
+  color: var(--forest);
   background: var(--lime);
-  box-shadow: 0 0 0 4px rgba(213, 239, 88, 0.25);
+}
+
+.caption-icon svg {
+  transform: translate(1px, -0.5px);
 }
 
 .scroll-cue {

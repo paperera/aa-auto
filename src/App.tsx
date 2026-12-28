@@ -246,7 +246,9 @@ function App() {
           </div>
           <div className="hero-visual">
             <p className="image-caption">
-              <span className="caption-dot" />
+              <span className="caption-icon" aria-hidden="true">
+                <Icon name="wrench" size={16} />
+              </span>
               <span>One mechanic, a familiar face</span>
             </p>
             <div className="hero-image-wrap">
