@@ -309,17 +309,21 @@
 }
 
 .hero-image-wrap {
-  min-height: 434px;
-  height: 100%;
-  max-height: 476px;
+  min-height: 0;
+  height: auto;
+  aspect-ratio: 1365 / 768;
   position: relative;
+  overflow: hidden;
+  border-radius: 3px;
+  background: #10233a;
+  box-shadow: 0 20px 46px rgba(23, 36, 31, 0.16);
 }
 
 .hero-image-wrap::after {
   position: absolute;
   inset: 0;
   content: '';
-  background: linear-gradient(0deg, rgba(13, 30, 21, 0.45), transparent 40%);
+  background: linear-gradient(180deg, rgba(13, 30, 21, 0.2), transparent 28%);
   pointer-events: none;
 }
 
@@ -335,15 +339,20 @@
 
 .image-caption {
   position: absolute;
-  right: 24px;
-  bottom: 21px;
+  top: 15px;
+  right: 15px;
   z-index: 1;
   display: flex;
   align-items: center;
   gap: 8px;
+  padding: 8px 11px;
   color: white;
   font-size: 10px;
   font-weight: 600;
+  background: rgba(16, 32, 25, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 2px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
 }
 
 .caption-dot {
@@ -351,41 +360,6 @@
   height: 6px;
   border-radius: 50%;
   background: var(--lime);
-}
-
-.hero-sticker {
-  width: 111px;
-  height: 111px;
-  position: absolute;
-  top: 28px;
-  left: -40px;
-  z-index: 2;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding: 18px 17px;
-  color: var(--forest);
-  background: var(--lime);
-  transform: rotate(-7deg);
-}
-
-.hero-sticker > span:first-child {
-  margin-bottom: 5px;
-  font-size: 7px;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-}
-
-.hero-sticker strong {
-  font: 800 15px/1.15 'Manrope', sans-serif;
-  letter-spacing: -0.045em;
-}
-
-.sticker-star {
-  position: absolute;
-  right: 12px;
-  bottom: 12px;
-  font-size: 15px;
 }
 
 .scroll-cue {
@@ -995,10 +969,6 @@
     font-size: clamp(45px, 6vw, 62px);
   }
 
-  .hero-image-wrap {
-    min-height: 380px;
-  }
-
   .scroll-cue {
     left: 6%;
   }
@@ -1134,32 +1104,17 @@
   }
 
   .hero-image-wrap {
-    height: 300px;
+    height: auto;
     min-height: 0;
     max-height: none;
-  }
-
-  .hero-sticker {
-    width: 88px;
-    height: 88px;
-    top: -19px;
-    left: -10px;
-    padding: 13px;
-  }
-
-  .hero-sticker strong {
-    font-size: 12px;
-  }
-
-  .sticker-star {
-    right: 8px;
-    bottom: 8px;
-    font-size: 12px;
+    aspect-ratio: 1365 / 768;
   }
 
   .image-caption {
-    right: 13px;
-    bottom: 14px;
+    top: 8px;
+    right: 8px;
+    gap: 6px;
+    padding: 6px 8px;
     font-size: 8px;
   }
 

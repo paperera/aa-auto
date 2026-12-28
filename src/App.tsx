@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react'
+import heroBanner from './assets/auto-repair-services-banner.jpg'
 import './App.css'
 
 const mapsUrl =
@@ -246,17 +247,12 @@ function App() {
           <div className="hero-image-wrap">
             <img
               className="hero-image"
-              src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1400&q=85"
-              alt="A mechanic working on a vehicle in an auto repair shop"
+              src={heroBanner}
+              alt="Auto repair and services banner featuring the shop, its repair offerings, BBB Accreditation, and ASE Certification."
             />
             <div className="image-caption">
               <span className="caption-dot" />
               <span>One mechanic. A familiar face.</span>
-            </div>
-            <div className="hero-sticker" aria-label="Local Lancaster auto care">
-              <span>LANCASTER</span>
-              <strong>LOCAL<br />AUTO CARE</strong>
-              <span className="sticker-star" aria-hidden="true">✳</span>
             </div>
           </div>
           <a className="scroll-cue" href="#services" aria-label="Scroll to services">
@@ -306,7 +302,7 @@ function App() {
             <h2>Good work starts<br />with a good conversation.</h2>
             <p>
               A A Auto Services is a longtime, solo-run repair and maintenance
-              shop in Lancaster. Owner Harrison Nguyen—also listed as Harry or
+              shop in Lancaster. Owner Harrison Nguyen—also known as Harry or
               Hung—has served local drivers since 1999. The business has an A+
               BBB rating and has been BBB accredited since 2009.
             </p>
