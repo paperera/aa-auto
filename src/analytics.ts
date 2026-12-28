@@ -1,34 +1,28 @@
-type AnalyticsWindow = Window & {
-  dataLayer?: unknown[]
-  gtag?: (...args: unknown[]) => void
-}
+type TagManagerWindow = Window & { dataLayer?: unknown[] }
 
-export function initializeGoogleAnalytics(measurementId: string | undefined) {
-  if (!import.meta.env.PROD || !measurementId) {
+export function initializeGoogleTagManager(containerId: string | undefined) {
+  if (!import.meta.env.PROD || !containerId) {
     return
   }
 
-  if (!/^G-[A-Z0-9]+$/i.test(measurementId)) {
-    console.error('Invalid Google Analytics measurement ID. Expected a value like G-XXXXXXXXXX.')
+  if (!/^GTM-[A-Z0-9]+$/i.test(containerId)) {
+    console.error('Invalid Google Tag Manager container ID. Expected a value like GTM-XXXXXXX.')
     return
   }
 
-  const scriptSelector = `script[data-ga-measurement-id="${measurementId}"]`
+  const scriptSelector = `script[data-gtm-container-id="${containerId}"]`
   if (document.querySelector(scriptSelector)) {
     return
   }
 
-  const analyticsWindow = window as AnalyticsWindow
-  const dataLayer = analyticsWindow.dataLayer ?? []
-  const gtag = (...args: unknown[]) => dataLayer.push(args)
-  analyticsWindow.dataLayer = dataLayer
-  analyticsWindow.gtag = gtag
-  gtag('js', new Date())
-  gtag('config', measurementId)
+  const tagManagerWindow = window as TagManagerWindow
+  const dataLayer = tagManagerWindow.dataLayer ?? []
+  tagManagerWindow.dataLayer = dataLayer
+  dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' })
 
   const script = document.createElement('script')
   script.async = true
-  script.dataset.gaMeasurementId = measurementId
-  script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(measurementId)}`
+  script.dataset.gtmContainerId = containerId
+  script.src = `https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(containerId)}`
   document.head.appendChild(script)
 }

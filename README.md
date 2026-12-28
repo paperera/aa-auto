@@ -18,7 +18,7 @@ npm run lint
 
 ## Google Analytics
 
-Analytics stays disabled unless a GA4 measurement ID is configured. For local production builds, set `VITE_GA_MEASUREMENT_ID` in an ignored `.env.local` file. For GitHub Pages, add `VITE_GA_MEASUREMENT_ID` as a repository Actions variable.
+The production site loads the Google Tag Manager container `GTM-TPNR25K9`. Configure the desired GA4 tag and triggers in that GTM container. For a different local container, set `VITE_GTM_ID` in an ignored `.env.local` file.
 
 ## GitHub Pages
 
