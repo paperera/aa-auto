@@ -244,15 +244,17 @@ function App() {
               </div>
             </div>
           </div>
-          <div className="hero-image-wrap">
-            <img
-              className="hero-image"
-              src={heroBanner}
-              alt="Auto repair and services banner featuring the shop, its repair offerings, BBB Accreditation, and ASE Certification."
-            />
-            <div className="image-caption">
+          <div className="hero-visual">
+            <p className="image-caption">
               <span className="caption-dot" />
-              <span>One mechanic. A familiar face.</span>
+              <span>One mechanic, a familiar face</span>
+            </p>
+            <div className="hero-image-wrap">
+              <img
+                className="hero-image"
+                src={heroBanner}
+                alt="Auto repair and services banner featuring the shop, its repair offerings, BBB Accreditation, and ASE Certification."
+              />
             </div>
           </div>
           <a className="scroll-cue" href="#services" aria-label="Scroll to services">
