@@ -225,7 +225,7 @@ function App() {
             <p className="eyebrow"><span className="eyebrow-line" /> A neighborhood shop since 1999</p>
             <h1>Good car care.<br /><em>No guesswork.</em></h1>
             <p className="hero-description">
-              Thoughtful repairs, honest advice, and a team that treats your time
+              Thoughtful repairs, honest advice, and service that treats your time
               like it matters. Right here in Lancaster, Pennsylvania.
             </p>
             <div className="hero-actions">
